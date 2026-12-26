@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Free parties en chiffres</title>
-<meta name="claude:search" content="Atlas interactif et sourcé des free parties, raves et teknivals en Europe de 1990 à 2026. On remonte le temps sur une carte, on compare les fêtes selon les participants, les m³ de matériel saisis, les forces déployées, les amendes ou les blessés, et on lit la loi de chaque pays. Le premier graphique est un mur de son dessiné avec les données françaises.">
+<meta name="claude:search" content="Atlas interactif et sourcé des free parties, raves et teknivals en Europe de 1990 à 2026. On remonte le temps sur une carte, on choisit entre données vérifiées et toutes les données, on compare les fêtes selon le statut, les participants, les m³ de matériel saisis, les forces déployées, les amendes ou les blessés, et on lit la loi de chaque pays. Le premier graphique est un mur de son dessiné avec les données françaises.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Atlas sourcé des free parties en Europe, de 1990 à 2026 : fêtes recensées, participants, saisies, forces déployées, blessés, lois.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -113,10 +113,19 @@ footer{background:var(--nav);color:var(--navink)}footer .in{gap:8px}
 @media(min-width:900px){.duo{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px}.duo .carte{position:sticky;top:68px}#eu{aspect-ratio:auto;height:min(52vh,600px)}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.fil{grid-template-columns:1.4fr 1fr}.vs{max-width:820px}}
 @media(max-width:600px){.lu{min-height:112px;gap:2px 18px}table{font-size:14px}th,td{padding:7px 4px}.ev>summary{grid-template-columns:62px minmax(0,1fr) auto;gap:2px 8px}.bar>summary{grid-template-columns:minmax(0,1fr) auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+nav button{margin-left:auto;position:sticky;right:-16px;flex:none;min-height:36px;align-self:center;padding:4px 12px;border:1.5px solid #ffd21f;border-radius:4px;background:var(--nav);color:#ffd21f;font-weight:600;font-size:14px;box-shadow:-10px 0 8px var(--nav)}
+nav button[aria-pressed=true]{background:#ffd21f;color:#17150f}
+.ev .ou+.frag{display:table}.ms{display:grid;gap:8px}.frag{display:inline-block;font-size:13px;font-weight:600;border:1.5px dashed var(--pop);border-radius:4px;padding:0 6px;color:var(--pop);margin-top:3px}
+.lots{display:grid;gap:4px}.hero .fiche{gap:10px}
+.auto{display:grid;gap:8px;max-width:820px}.auto div{display:grid;grid-template-columns:minmax(52px,200px) minmax(0,1fr) 92px;gap:12px;align-items:center}
+.auto b{font-variant-numeric:tabular-nums;white-space:nowrap}.part{display:block;height:20px;background:var(--t1);border-radius:0 4px 4px 0;overflow:hidden}.part i{display:block;height:100%;background:var(--pop)}
+@media(max-width:600px){.auto div{grid-template-columns:86px minmax(0,1fr) 84px;gap:8px}}
+#mode b{display:none;font-weight:600}
+@media(max-width:600px){#mode span{display:none}#mode b{display:inline}.auto div{grid-template-columns:92px minmax(0,1fr) 92px}.ev:not(.bar)>summary{grid-template-columns:74px minmax(0,1fr) auto}.ev time{white-space:nowrap;font-size:13px;padding-top:3px}}
 </style>
 </head>
 <body>
-<nav aria-label="Sections"><a href="#haut">Free parties en chiffres</a><a href="#carte">Carte</a><a href="#comparer">Comparer</a><a href="#france">France</a><a href="#pays">Pays et lois</a><a href="#fiabilite">Fiabilité</a></nav>
+<nav aria-label="Sections"><a href="#haut">Free parties en chiffres</a><a href="#carte">Carte</a><a href="#comparer">Comparer</a><a href="#france">France</a><a href="#pays">Pays et lois</a><a href="#fiabilite">Fiabilité</a><button id="mode" aria-label="Changer de jeu de données"></button></nav>
 <main>
 <section class="band hero" id="haut"><div class="in">
 <h1>La France compte deux fois moins de free parties qu’en 2017</h1>
@@ -125,12 +134,15 @@ footer{background:var(--nav);color:var(--navink)}footer .in{gap:8px}
 <svg id="mur" tabindex="0" role="img" aria-label="Mur de son : une colonne d’enceintes par année, de 2000 à 2025. Les valeurs sont dans le tableau sous le graphique."></svg>
 <div class="lu" id="lu" aria-live="polite"></div>
 <p class="small" id="unite"></p>
-<details class="plain"><summary>Voir les chiffres en tableau</summary><div id="tabfr"></div></details>
+<div class="lots"><details class="plain"><summary>Pourquoi rien entre 2008 et 2016 ?</summary><div class="fiche"><p>Les fêtes n’ont pas disparu : ce sont les comptages publiés qui manquent. La police cesse de transmettre ses chiffres dès 2004. Le <a href="https://technoplus.org/rapport-parlementaire-sur-les-rassemblements-techno-dumont-2008/">rapport Dumont</a> de 2008 publie les derniers totaux, ceux de la seule gendarmerie. En 2015, une <a href="https://technoplus.org/groupe-de-travail-interministeriel-du-12-mars-2015/">réunion interministérielle</a> constate que personne n’a de chiffres consolidés, sauf peut-être la gendarmerie. Le tableau remis au <a href="https://www.senat.fr/rap/r25-583/r25-5838.html">Sénat</a> en 2026 ne remonte pas avant 2017.</p>
+<p>Il reste des fragments. Le ministère compte <a href="https://questions.assemblee-nationale.fr/q14/14-11605QE.htm">43 fêtes en 2012</a> dans six départements, dont 10 déclarées. L’association Freeform en estime environ 1 500 en 2015, déclarées ou non. Pour voir ces années autrement, choisissez « Fêtes détaillées sur ce site » au-dessus du graphique.</p></div></details>
+<details class="plain"><summary>Voir les chiffres en tableau</summary><div id="tabfr"></div></details></div>
 </div></section>
 
 <section class="band" id="carte"><div class="in">
 <h2>Remonter le temps en Europe</h2>
 <p id="intro"></p>
+<div class="ms"><div class="chips" id="ms" role="group" aria-label="Jeu de données"><button data-m="sur">Données sourcées</button><button data-m="tout">Toutes les données</button></div><p class="small" id="mx" aria-live="polite"></p></div>
 <div class="duo">
 <div class="carte">
 <div class="chips" id="cp" role="group" aria-label="Pays"></div>
@@ -142,7 +154,7 @@ footer{background:var(--nav);color:var(--navink)}footer .in{gap:8px}
 <div>
 <div id="pop" hidden></div>
 <div class="fil"><label class="lab">Chercher une fête, un lieu ou un mot<input type="search" id="q" placeholder="Marigny, Larzac, Steve…" autocomplete="off"></label>
-<label class="lab">Afficher<select id="type"><option value="">Fêtes et lois</option><option value="f">Fêtes seulement</option><option value="l">Lois seulement</option><option value="c">Moments clés</option><option value="b">Avec blessés ou décès</option><option value="s">Avec saisie de matériel</option><option value="o">Fêtes autorisées</option></select></label></div>
+<label class="lab">Afficher<select id="type"><option value="">Fêtes et lois</option><option value="f">Fêtes seulement</option><option value="l">Lois seulement</option><option value="c">Moments clés</option><option value="b">Avec blessés ou décès</option><option value="s">Avec saisie de matériel</option><option value="n">Non autorisées</option><option value="a">Autorisées ou tolérées</option><option value="r">Avant toute règle (France)</option><option value="i">Statut non précisé</option></select></label></div>
 <p class="small" id="nb" aria-live="polite" style="padding-block:12px 4px"></p>
 <div id="liste"></div>
 <button class="btn" id="suite" style="margin-top:16px">Afficher la suite</button>
@@ -162,9 +174,15 @@ footer{background:var(--nav);color:var(--navink)}footer .in{gap:8px}
 <h3>Combien de sound systems saisis en 2025 ? Deux comptages s’opposent</h3>
 <div class="vs"><div><span>Police et gendarmerie</span><i style="width:46.7%">35</i></div><div><span>Tekno Anti Rep</span><i class="r" style="width:100%">75 au minimum</i></div></div>
 <p>Le collectif compte les saisies que les sound systems lui signalent. Il affirme que 54 d’entre elles visaient des fêtes de moins de 500 personnes, alors dispensées de déclaration, et que 72 % du matériel a été rendu. Pour 2024, il en comptait plus de 50. Le chiffre de 35 est celui de l’administration tel que le collectif le cite. <a href="https://ripost.teknoantirep.org/contre-rapport-ripost.pdf">Contre-rapport de Tekno Anti Rep</a>, <a href="https://www.psychoactif.org/forum/2025/04/07/Manifestive-nationale-pour-Free-Party_80850_1.html">appel d’avril 2025</a>.</p>
+<h3>Combien de fêtes étaient autorisées ?</h3>
+<div class="auto" id="auto"></div>
+<p>« Autorisée » comprend ici l’accord d’une administration ou d’un simple propriétaire, ce qui explique le pic de 2004. En 2018, l’État n’a délivré que <a href="https://www.senat.fr/rap/l19-070/l19-070_mono.html">deux récépissés</a> pour environ 800 rassemblements de plus de 500 personnes. Sources : <a href="https://questions.assemblee-nationale.fr/q12/12-118186QE.htm">ministère de l’Intérieur</a> (2001 à 2006), <a href="https://technoplus.org/rapport-parlementaire-sur-les-rassemblements-techno-dumont-2008/">rapport Dumont</a> (2007), <a href="https://questions.assemblee-nationale.fr/q14/14-11605QE.htm">ministère de l’Intérieur</a> (2012, six départements seulement).</p>
+<h3>Des estimations bien plus hautes que les comptages officiels</h3>
+<ul class="liste"><li><b>5 000 par an en 2015</b>, selon les associations présentes à une <a href="https://technoplus.org/groupe-de-travail-interministeriel-du-12-mars-2015/">réunion interministérielle</a>, sans méthode donnée.</li><li><b>1 500 en 2015</b>, selon l’association Freeform, <a href="https://www.senat.fr/rap/r25-583/r25-5838.html">citée par le Sénat</a>.</li><li><b>4 000 par an en 2018</b>, dont 3 200 de moins de 500 personnes, selon le <a href="https://publicsenat.fr/actualites/non-classe/free-party-le-senat-adopte-un-texte-renforcant-les-sanctions-contre-les">rapporteur du Sénat</a> après ses auditions. La même année, police et gendarmerie en recensent 716.</li><li><b>Environ 3 000 par an</b> avant la pandémie, selon <a href="https://basta.media/free-party-rave-sound-system-repression-desfetes-maskarade-techno-manifestations-loi-securite-globale">Basta!</a></li></ul>
 <h3>L’Hérault, un département suivi de près</h3>
 <table><thead><tr><th>Année</th><th>Fêtes</th><th>Gendarmes engagés</th><th>Infractions</th></tr></thead><tbody><tr><td>2021</td><td>17</td><td>875</td><td>1 287</td></tr><tr><td>2022</td><td>30</td><td>1 010</td><td>1 706</td></tr><tr><td>2023</td><td>39</td><td>non publié</td><td>non publié</td></tr></tbody></table>
 <p class="small">En 2021, le comptage commence en avril ; en 2022, en mai. Sources : <a href="https://www.assemblee-nationale.fr/dyn/16/questions/QANR5L16QE9684">réponse ministérielle n° 9684</a>, <a href="https://www.senat.fr/leg/etudes-impact/pjl25-472-ei/pjl25-472-ei.html">étude d’impact</a>.</p>
+<details class="plain"><summary>Voir les fêtes par département en 2006 et 2007</summary><div class="fiche"><p class="small">Zone gendarmerie seulement : 145 fêtes en 2006, 140 en 2007. Aucun détail par département n’a été publié depuis. Source : <a href="https://technoplus.org/rapport-parlementaire-sur-les-rassemblements-techno-dumont-2008/">rapport Dumont</a>.</p><div id="deps" style="max-width:520px"></div></div></details>
 </div></section>
 
 <section class="band soft" id="pays"><div class="in">
@@ -177,12 +195,15 @@ footer{background:var(--nav);color:var(--navink)}footer .in{gap:8px}
 <section class="band" id="fiabilite"><div class="in">
 <h2>Ce qui est solide, ce qui ne l’est pas</h2>
 <div class="cols">
-<div class="fiche"><h3>Trois niveaux de preuve</h3><ul class="liste" id="nivs"></ul><p id="extr"></p>
+<div class="fiche"><h3>Quatre niveaux de preuve</h3><ul class="liste" id="nivs"></ul><p id="extr"></p>
+<h3>Autorisée ou non</h3><ul class="liste" id="stats"></ul>
 <h3>Des chiffres qui se contredisent</h3><ul class="liste">
 <li><b>France, 2023.</b> Le Sénat donne 437 fêtes et 235 000 participants, l’étude d’impact 398 et 219 000. Le graphique suit le Sénat, seul à couvrir 2017 à 2025.</li>
 <li><b>France, 2003.</b> Le rapport Dumont écrit 275 fêtes dans son texte et 317 dans son tableau. Le tableau est retenu.</li>
 <li><b>France, 2004 à 2007.</b> Seule la gendarmerie a transmis ses chiffres. La baisse vient en partie de là.</li>
 <li><b>Londres, 2020.</b> Le chiffre de 1 000 raves cité par le gouvernement comptait en fait des signalements, parfois plus de 30 pour une seule fête. <a href="https://mixmag.net/feature/exclusive-priti-patel-incorrect-illegal-raves-data-emergency-powers-met-police">La police de Londres s’en est excusée</a>. Il n’est pas repris ici.</li>
+<li><b>France, 2005.</b> Le rapport Dumont compte 2 décès, le ministère 4.</li>
+<li><b>France, 2006.</b> Le ministère compte 15 000 personnes au teknival d’Angoulême, les chronologies 35 000.</li>
 <li><b>Italie, 2023.</b> Le gouvernement a annoncé zéro rave après son décret. <a href="https://pagellapolitica.it/articoli/salvini-rave-party-azzerati">Un site de vérification en a trouvé plusieurs</a>.</li></ul></div>
 <div class="fiche"><h3>Ce qui reste introuvable</h3><ul class="liste">
 <li><b>Un total national de m³ saisis.</b> Seules cinq préfectures ou gendarmeries ont donné un volume, toutes en France depuis 2024.</li>
@@ -190,11 +211,11 @@ footer{background:var(--nav);color:var(--navink)}footer .in{gap:8px}
 <li><b>Les années 2008 à 2016 en France.</b> Aucun comptage national publié n’a été retrouvé.</li>
 <li><b>Une statistique européenne.</b> Aucun décompte commun trouvé, et les Pays-Bas disent ne pas compter. La carte montre donc les fêtes documentées, pas toutes les fêtes.</li></ul>
 <h3>Des sites voisins</h3><ul class="liste">
-<li><a href="https://www.cheperz.org/chronologie-teknivals-free-parties-france.html">Cheperz-Land</a> tient la chronologie la plus complète des teknivals français et une frise européenne avec filtres, sans carte ni statistiques officielles.</li>
+<li><a href="https://www.cheperz.org/chronologie-teknivals-free-parties-france.html">Cheperz-Land</a> tient la chronologie la plus complète des teknivals français et une frise européenne avec filtres, sans carte ni statistiques officielles. Une bonne partie des fêtes de 1993 à 2015 vient de là.</li>
 <li><a href="https://fr.wikipedia.org/wiki/Chronologie_des_teknivals_en_France">Wikipédia</a> liste les teknivals année par année, avec des sources inégales.</li>
 <li><a href="https://mouvanceslibres.org/2017/04/11/dossier-special-free-party-repression-en-ile-de-france-de-2012-a-2016/">Mouvances Libres</a> a cartographié 120 fêtes d’Île-de-France entre 2012 et 2016 : forces de l’ordre présentes dans 87 % des cas, matériel saisi dans 7,6 %.</li>
 <li><a href="https://ripost.teknoantirep.org/">Tekno Anti Rep</a> et <a href="https://technoplus.org/chronologie-de-la-resistance-festive-des-free-parties/">Techno+</a> documentent la répression, du point de vue du mouvement.</li>
-<li><a href="https://www.infoteknival.com/old-events/">Info Teknival</a> archive d’anciennes annonces de teknivals en Europe, sans bilan.</li></ul></div></div>
+<li><a href="https://www.infoteknival.com/old-events/">Info Teknival</a> archive les annonces de l’été 2019 en Europe, sans bilan. Le mode « Toutes les données » les reprend.</li></ul></div></div>
 <details class="plain"><summary id="stitre">Toutes les sources</summary><div id="srcs" class="cols" style="padding-top:14px"></div></details>
 </div></section>
 </main>

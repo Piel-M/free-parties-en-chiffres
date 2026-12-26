@@ -1,0 +1,9 @@
+{
+  "name": "free-parties-en-chiffres",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "verifier": "node outils/verifier.js",
+    "servir": "python3 -m http.server 8000"
+  }
+}

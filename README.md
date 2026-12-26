@@ -1,32 +1,48 @@
 # Free parties en chiffres
 
-Atlas interactif et sourcé des free parties, raves et teknivals en Europe, de 1990 à 2026 : fêtes recensées, participants, matériel saisi, forces déployées, amendes, blessés et lois de chaque pays.
+Site de données sur les free parties et les teknivals en Europe, de 1990 à 2026 : fêtes recensées, participants, forces déployées, saisies de matériel, blessés, lois. Chaque chiffre renvoie à sa source.
 
-Les recherches s'arrêtent au 26 décembre 2026. La carte montre les fêtes documentées, pas toutes les fêtes. Le site propose deux jeux de données : « Données sourcées » et « Toutes les données », qui ajoute les annonces et les cas mal documentés.
+Site en ligne : https://piel-m.github.io/free-parties-en-chiffres/
 
-## Voir le site en local
+## Lancer le site
 
-Le site n'a ni dépendance à installer ni étape de construction. Ouvrir `index.html` dans un navigateur suffit.
+Le site n’a ni installation ni compilation. Il lui faut seulement un serveur local, car les navigateurs refusent de charger des modules JavaScript depuis un fichier ouvert directement.
 
-## Fichiers
+```bash
+npm run servir
+```
 
-| Fichier | Contenu |
+Ouvrir ensuite http://localhost:8000.
+
+## Organisation
+
+| Dossier | Contenu |
 |---|---|
-| `index.html` | La page et ses styles |
-| `site.js` | Les graphiques, la carte, les filtres et les classements |
-| `donnees.js` | Les sources, les séries françaises, les fêtes, les lois et les pays |
-| `carte.js` | Le fond de carte et la projection |
+| `index.html`, `css/` | La page et sa mise en forme |
+| `js/` | Un module par section de la page. `principal.js` les démarre |
+| `donnees/fetes.js` | Les fêtes, avec leurs chiffres, leur statut et leurs sources |
+| `donnees/lois.js` | Les textes de loi placés dans la chronologie |
+| `donnees/pays.js` | La loi et les comptages connus, pays par pays |
+| `donnees/france.js` | Les séries annuelles françaises et les départements |
+| `donnees/sources.js` | Le titre et l’adresse de chaque source |
+| `donnees/fond-de-carte.js` | Les contours des pays, tirés de Natural Earth (domaine public) |
+| `outils/verifier.js` | Le contrôle automatique des données |
+| `polices/` | Saira et Saira Stencil One, sous licence SIL Open Font |
 
 ## Ajouter ou corriger une fête
 
-1. Ajouter la source dans `SOURCES`, au début de `donnees.js`.
-2. Ajouter la fête dans `EVENEMENTS`. Le commentaire placé au-dessus de la liste explique chaque champ.
-3. Citer au moins une source et choisir le niveau de fiabilité `f` : `O` pour un bilan officiel, `P` pour la presse, `C` pour une chronologie, `A` pour une annonce ou un témoignage isolé.
-4. Indiquer le statut `st` seulement si la source le donne : `a` pour autorisée, `t` pour tolérée, `n` pour non autorisée. Sans ce champ, le site affiche « Statut non précisé ».
-5. Ajouter `el:1` à une donnée fragile. Elle apparaît alors seulement avec « Toutes les données ».
+1. Ajouter la source dans `donnees/sources.js`, avec une clé courte.
+2. Ajouter la fête dans `donnees/fetes.js`. Le début de ce fichier explique chaque champ.
+3. Lancer le contrôle :
 
-Une fête sans source n'est pas acceptée.
+```bash
+npm run verifier
+```
 
-## Crédits
+Une fête annoncée mais jamais confirmée porte `fiabilite: 'annonce'` et `fragile: true`. Elle n’apparaît qu’avec « Toutes les données ».
 
-Le fond de carte vient de Natural Earth (domaine public), par le paquet world-atlas. Les sources des chiffres sont listées sur le site, dans la section « Fiabilité ».
+Pour signaler une erreur sans toucher au code, ouvrir un ticket : https://github.com/Piel-M/free-parties-en-chiffres/issues
+
+## Limites
+
+Les chiffres viennent de la police, de la gendarmerie, de la presse, d’associations et de chronologies tenues par des passionnés. Ils ne comptent pas toujours la même chose. La page les affiche avec leur niveau de preuve et ne les additionne jamais entre pays.

@@ -1,5 +1,5 @@
-import {DEPARTEMENTS, SERIES} from '../donnees/france.js';
-import {lier, trouver} from './outils.js';
+import {DEPARTEMENTS, PROFIL_2007, SERIES} from '../donnees/france.js';
+import {construireParts, lier, trouver} from './outils.js';
 
 const CHIFFRES = [
   ['90 %', 'des fêtes de 2025 ont réuni moins de 500 personnes, et 63 % moins de 200.', {senat: 'Sénat', impact: 'Étude d’impact'}],
@@ -14,7 +14,19 @@ const CHIFFRES = [
 
 const construireChiffre = ([valeur, texte, sources]) => `<div><b>${valeur}</b><p>${texte} <span class="note">${Object.entries(sources).map(([cle, nom]) => lier(cle, nom)).join(', ')}</span></p></div>`;
 
-const construirePart = ([annee, [autorisees, total]]) => `<div><span>${annee}${annee === '2012' ? ', partiel' : ''}</span><span class="part"><i style="width:${autorisees / total * 100}%"></i></span><b>${autorisees} sur ${total}</b></div>`;
+const INITIALES_DES_MOIS = ['Janv.', 'Févr.', 'Mars', 'Avril', 'Mai', 'Juin', 'Juil.', 'Août', 'Sept.', 'Oct.', 'Nov.', 'Déc.'];
+
+const decrireAutorisees = ([annee, [autorisees, total]]) => ({nom: `${annee}${annee === '2012' ? ', partiel' : ''}`, part: autorisees / total, valeur: `${autorisees} sur ${total}`});
+
+function decrireRepartition(lignes) {
+  const maximum = Math.max(...lignes.map(([, nombre]) => nombre));
+  return lignes.map(([nom, nombre]) => ({nom, part: nombre / maximum, valeur: nombre}));
+}
+
+function construireSaisons(nombres) {
+  const maximum = Math.max(...nombres);
+  return nombres.map((nombre, mois) => `<div><b>${nombre}</b><i style="height:${nombre / maximum * 100}%"></i><span>${INITIALES_DES_MOIS[mois]}</span></div>`).join('');
+}
 
 function construireTableauDesDepartements() {
   const lignes = Object.values(DEPARTEMENTS)
@@ -25,6 +37,9 @@ function construireTableauDesDepartements() {
 
 export function remplirFrance() {
   trouver('chiffres-france').innerHTML = CHIFFRES.map(construireChiffre).join('');
-  trouver('fetes-autorisees').innerHTML = Object.entries(SERIES.autorisees).map(construirePart).join('');
+  trouver('fetes-autorisees').innerHTML = construireParts(Object.entries(SERIES.autorisees).map(decrireAutorisees));
+  trouver('saisons').innerHTML = construireSaisons(PROFIL_2007.mois);
+  trouver('tailles').innerHTML = construireParts(decrireRepartition(PROFIL_2007.tailles));
+  trouver('terrains').innerHTML = construireParts(decrireRepartition(PROFIL_2007.terrains));
   trouver('departements').innerHTML = construireTableauDesDepartements();
 }

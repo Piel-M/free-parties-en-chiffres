@@ -1,6 +1,7 @@
 import {CONTOURS, HAUTEUR, LARGEUR} from '../donnees/fond-de-carte.js';
 import {PAYS, PAYS_SANS_DONNEES} from '../donnees/pays.js';
 import {SERIES} from '../donnees/france.js';
+import {JUSTICE} from '../donnees/justice.js';
 import {ENTREES, ENTREES_PAR_ID, compterBlesses, concernePays, nommerPays} from './chronologie.js';
 import {construireFiche, remplirFicheOuverte} from './fiche.js';
 import {choisirJeu, estVisible, surChangementDeJeu} from './jeu.js';
@@ -15,6 +16,8 @@ const TAILLE_DE_PAGE = 24;
 const DUREE_DU_ZOOM = 450;
 const RAYON_INCONNU = 4;
 
+const FETES_JUGEES = new Set(JUSTICE.map(affaire => affaire.fete));
+
 const TYPES = {
   '': () => true,
   'fetes': e => e.genre === 'fete',
@@ -22,7 +25,7 @@ const TYPES = {
   'marquantes': e => e.marquante,
   'blesses': e => e.deces || compterBlesses(e),
   'saisies': e => e.volume || e.saisie,
-  'justice': e => e.suite,
+  'justice': e => FETES_JUGEES.has(e.id),
   'non-autorisee': e => e.genre === 'fete' && lireStatut(e) === 'non-autorisee',
   'autorisee': e => e.genre === 'fete' && ['autorisee', 'toleree'].includes(lireStatut(e)),
   'avant-regle': e => e.genre === 'fete' && lireStatut(e) === 'avant-regle',
@@ -193,7 +196,7 @@ function afficherFiche(rang = 0) {
   const e = ENTREES_PAR_ID.get(choisies[rang]);
   const voisines = choisies.length > 1 ? `<div class="ligne"><span class="note">Fête ${rang + 1} sur ${choisies.length} à cet endroit</span><button type="button" class="bouton" data-suivante="${(rang + 1) % choisies.length}">Fête suivante</button></div>` : '';
   const lieu = [e.lieu && echapper(e.lieu), nommerPays(e.pays), formaterDate(e.date)].filter(Boolean).join(', ');
-  fiche.innerHTML = `<div class="entete"><div><h3>${echapper(e.nom)}</h3><span class="note">${lieu}</span></div><button type="button" class="bouton" data-fermer aria-label="Fermer la fiche">×</button></div><div class="fiche">${voisines}${construireFiche(e)}</div>`;
+  fiche.innerHTML = `<div class="entete"><div><h3>${e.genre === 'loi' ? 'Loi : ' : ''}${echapper(e.nom)}</h3><span class="note">${lieu}</span></div><button type="button" class="bouton" data-fermer aria-label="Fermer la fiche">×</button></div><div class="fiche">${voisines}${construireFiche(e)}</div>`;
 }
 
 function choisirFetes(identifiants) {

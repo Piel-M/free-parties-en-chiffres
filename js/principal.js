@@ -2,13 +2,16 @@ import {LOIS} from '../donnees/lois.js';
 import {lancerCarte, ouvrirEntree} from './carte.js';
 import {compterFragiles, listerFetes} from './chronologie.js';
 import {lancerClassement} from './classement.js';
+import {remplirArgent} from './argent.js';
 import {lancerFiabilite} from './fiabilite.js';
 import {remplirFrance} from './france.js';
+import {lancerJustice} from './justice.js';
 import {afficheTout, choisirJeu, surChangementDeJeu} from './jeu.js';
 import {lireStatut} from './libelles.js';
 import {lancerMur} from './mur.js';
 import {ecouterBoutons, marquerBouton, remplirBoutons, trouver} from './outils.js';
 import {lancerPays} from './pays.js';
+import {remplirReperes} from './reperes.js';
 
 function afficherIntroduction() {
   const fetes = listerFetes();
@@ -65,8 +68,15 @@ lancerMur();
 lancerCarte();
 lancerClassement();
 remplirFrance();
+lancerJustice();
+remplirArgent();
 lancerPays();
+remplirReperes();
 lancerFiabilite();
 suivreLesSections();
+document.addEventListener('click', evenement => {
+  const bouton = evenement.target.closest('[data-entree]');
+  if (bouton) ouvrirEntree(bouton.dataset.entree);
+});
 addEventListener('hashchange', suivreAdresse);
 suivreAdresse();

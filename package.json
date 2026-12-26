@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "verifier": "node outils/verifier.js",
+    "exporter": "node outils/exporter.js",
     "servir": "python3 -m http.server 8000"
   }
 }

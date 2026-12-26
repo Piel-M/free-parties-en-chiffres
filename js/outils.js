@@ -36,6 +36,8 @@ export const lier = (cle, texte) => `<a href="${echapper(SOURCES[cle].url)}">${e
 
 export const listerSources = cles => `<ul class="sources">${cles.map(cle => `<li>${lier(cle)}${SOURCES[cle].extrait ? ' <span class="note">(lue par extrait)</span>' : ''}</li>`).join('')}</ul>`;
 
+export const construireParts = lignes => lignes.map(({nom, part, valeur}) => `<div><span>${echapper(nom)}</span><span class="part"><i style="width:${part * 100}%"></i></span><b>${valeur}</b></div>`).join('');
+
 export function remplirBoutons(conteneur, choix) {
   conteneur.innerHTML = choix.map(([valeur, texte]) => `<button type="button" data-valeur="${valeur}">${echapper(texte)}</button>`).join('');
 }

@@ -21,7 +21,7 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<nav aria-label="Sections"><a href="#haut">Free parties en chiffres</a><a href="#carte">Carte</a><a href="#comparer">Comparer</a><a href="#france">France</a><a href="#pays">Pays et lois</a><a href="#fiabilite">Fiabilité</a><button type="button" id="bascule-jeu"></button></nav>
+<nav aria-label="Sections"><a href="#haut">Free parties en chiffres</a><a href="#carte">Carte</a><a href="#comparer">Comparer</a><a href="#france">France</a><a href="#justice">Justice</a><a href="#argent">Argent</a><a href="#pays">Pays et lois</a><a href="#reperes">Repères</a><a href="#fiabilite">Fiabilité</a><button type="button" id="bascule-jeu"></button></nav>
 <main>
 <noscript><p class="bande">Les graphiques et la carte ont besoin de JavaScript. Les données sont lisibles dans <a href="https://github.com/Piel-M/free-parties-en-chiffres/tree/main/donnees">le dépôt du site</a>.</p></noscript>
 <section class="bande ouverture" id="haut"><div>
@@ -51,7 +51,7 @@
 <div>
 <div id="fiche-carte" hidden></div>
 <div class="filtres"><label>Chercher une fête, un lieu ou un mot<input type="search" id="recherche" placeholder="Marigny, Larzac, Steve…" autocomplete="off"></label>
-<label>Afficher<select id="type"><option value="">Fêtes et lois</option><option value="fetes">Fêtes seulement</option><option value="lois">Lois seulement</option><option value="marquantes">Moments clés</option><option value="blesses">Avec blessés ou décès</option><option value="saisies">Avec saisie de matériel</option><option value="non-autorisee">Non autorisées</option><option value="autorisee">Autorisées ou tolérées</option><option value="avant-regle">Avant toute règle (France)</option><option value="inconnu">Statut non précisé</option></select></label></div>
+<label>Afficher<select id="type"><option value="">Fêtes et lois</option><option value="fetes">Fêtes seulement</option><option value="lois">Lois seulement</option><option value="marquantes">Moments clés</option><option value="blesses">Avec blessés ou décès</option><option value="saisies">Avec saisie de matériel</option><option value="justice">Avec suite judiciaire</option><option value="non-autorisee">Non autorisées</option><option value="autorisee">Autorisées ou tolérées</option><option value="avant-regle">Avant toute règle (France)</option><option value="inconnu">Statut non précisé</option></select></label></div>
 <p class="note" id="resume" aria-live="polite"></p>
 <div id="liste"></div>
 <button type="button" class="bouton" id="suite"></button>
@@ -76,10 +76,28 @@
 <p>« Autorisée » comprend ici l’accord d’une administration ou d’un simple propriétaire, ce qui explique le pic de 2004. En 2018, l’État n’a délivré que <a href="https://www.senat.fr/rap/l19-070/l19-070_mono.html">deux récépissés</a> pour environ 800 rassemblements de plus de 500 personnes. Sources : <a href="https://questions.assemblee-nationale.fr/q12/12-118186QE.htm">ministère de l’Intérieur</a> (2001 à 2006), <a href="https://technoplus.org/rapport-parlementaire-sur-les-rassemblements-techno-dumont-2008/">rapport Dumont</a> (2007), <a href="https://questions.assemblee-nationale.fr/q14/14-11605QE.htm">ministère de l’Intérieur</a> (2012, six départements seulement).</p>
 <h3>Des estimations bien plus hautes que les comptages officiels</h3>
 <ul class="liste"><li><b>5 000 par an en 2015</b>, selon les associations présentes à une <a href="https://technoplus.org/groupe-de-travail-interministeriel-du-12-mars-2015/">réunion interministérielle</a>, sans méthode donnée.</li><li><b>1 500 en 2015</b>, selon l’association Freeform, <a href="https://www.senat.fr/rap/r25-583/r25-5838.html">citée par le Sénat</a>.</li><li><b>4 000 par an en 2018</b>, dont 3 200 de moins de 500 personnes, selon le <a href="https://publicsenat.fr/actualites/non-classe/free-party-le-senat-adopte-un-texte-renforcant-les-sanctions-contre-les">rapporteur du Sénat</a> après ses auditions. La même année, police et gendarmerie en recensent 716.</li><li><b>Environ 3 000 par an</b> avant la pandémie, selon <a href="https://basta.media/free-party-rave-sound-system-repression-desfetes-maskarade-techno-manifestations-loi-securite-globale">Basta!</a></li></ul>
+<h3>À quoi ressemblaient les 140 fêtes de 2007</h3>
+<p>Le <a href="https://technoplus.org/rapport-parlementaire-sur-les-rassemblements-techno-dumont-2008/">rapport Dumont</a> est le seul document public à détailler le mois, la taille et le terrain des fêtes comptées par la gendarmerie.</p>
+<div class="saisons" id="saisons" role="img" aria-label="Fêtes par mois en 2007 : 5 en janvier, 9 en février, 7 en mars, 20 en avril, 7 en mai, 25 en juin, 9 en juillet, 12 en août, 16 en septembre, 16 en octobre, 6 en novembre, 8 en décembre."></div>
+<div class="colonnes"><div class="fiche"><h3>Participants</h3><div class="parts" id="tailles"></div><p>85 fêtes sur 140 réunissaient moins de 250 personnes. En 2025, 63 % en réunissent moins de 200 et 90 % moins de 500 : les petites fêtes ont toujours été la règle.</p></div>
+<div class="fiche"><h3>Terrain</h3><div class="parts" id="terrains"></div><p>En Île-de-France, de 2012 à 2016, <a href="https://mouvanceslibres.org/2017/04/11/dossier-special-free-party-repression-en-ile-de-france-de-2012-a-2016/">Mouvances Libres</a> situe 58 % des fêtes dans des jachères ou des clairières.</p></div></div>
 <h3>L’Hérault, un département suivi de près</h3>
 <table><thead><tr><th>Année</th><th>Fêtes</th><th>Gendarmes engagés</th><th>Infractions</th></tr></thead><tbody><tr><td>2021</td><td>17</td><td>875</td><td>1 287</td></tr><tr><td>2022</td><td>30</td><td>1 010</td><td>1 706</td></tr><tr><td>2023</td><td>39</td><td>non publié</td><td>non publié</td></tr></tbody></table>
 <p class="note">En 2021, le comptage commence en avril ; en 2022, en mai. Sources : <a href="https://www.assemblee-nationale.fr/dyn/16/questions/QANR5L16QE9684">réponse ministérielle n° 9684</a>, <a href="https://www.senat.fr/leg/etudes-impact/pjl25-472-ei/pjl25-472-ei.html">étude d’impact</a>.</p>
 <details class="repli"><summary>Voir les fêtes par département en 2006 et 2007</summary><div class="fiche"><p class="note">Zone gendarmerie seulement : 145 fêtes en 2006, 140 en 2007. Aucun détail par département n’a été publié depuis. Source : <a href="https://technoplus.org/rapport-parlementaire-sur-les-rassemblements-techno-dumont-2008/">rapport Dumont</a>.</p><div id="departements" class="etroit"></div></div></details>
+</div></section>
+
+<section class="bande douce" id="justice"><div>
+<h2>Que deviennent les affaires ?</h2>
+<p id="bilan-justice"></p>
+<div class="choix" id="filtres-justice" role="group" aria-label="Issue de l’affaire"></div>
+<div class="colonnes serrees" id="affaires"></div>
+</div></section>
+
+<section class="bande" id="argent"><div>
+<h2>Combien ça coûte, et à qui</h2>
+<p>Aucun total n’est publié, ni en France ni ailleurs. Voici les montants retrouvés, à la même échelle dans les deux colonnes. Une amende demandée n’est pas toujours payée.</p>
+<div class="colonnes"><div><h3>Payé par l’État et les collectivités</h3><div id="couts-etat"></div></div><div><h3>Demandé aux fêtards, ou perdu par eux</h3><div id="couts-public"></div></div></div>
 </div></section>
 
 <section class="bande douce" id="pays"><div>
@@ -89,7 +107,14 @@
 <p class="note" id="pays-sans-donnees"></p>
 </div></section>
 
-<section class="bande" id="fiabilite"><div>
+<section class="bande" id="reperes"><div>
+<h2>L’histoire en onze dates</h2>
+<ol class="histoire" id="histoire"></ol>
+<h3>Les mots à connaître</h3>
+<ul class="liste deux" id="glossaire"></ul>
+</div></section>
+
+<section class="bande douce" id="fiabilite"><div>
 <h2>Ce qui est solide, ce qui ne l’est pas</h2>
 <div class="colonnes">
 <div class="fiche"><h3>Quatre niveaux de preuve</h3><ul class="liste" id="niveaux-de-preuve"></ul><p id="sources-en-extrait"></p>
@@ -113,6 +138,8 @@
 <li><a href="https://mouvanceslibres.org/2017/04/11/dossier-special-free-party-repression-en-ile-de-france-de-2012-a-2016/">Mouvances Libres</a> a cartographié 120 fêtes d’Île-de-France entre 2012 et 2016 : forces de l’ordre présentes dans 87 % des cas, matériel saisi dans 7,6 %.</li>
 <li><a href="https://ripost.teknoantirep.org/">Tekno Anti Rep</a> et <a href="https://technoplus.org/chronologie-de-la-resistance-festive-des-free-parties/">Techno+</a> documentent la répression, du point de vue du mouvement.</li>
 <li><a href="https://www.infoteknival.com/old-events/">Info Teknival</a> archive les annonces de l’été 2019 en Europe, sans bilan. Le mode « Toutes les données » les reprend.</li></ul></div></div>
+<h3>Reprendre les données, ou les corriger</h3>
+<p>Toutes les fêtes tiennent dans un <a href="https://piel-m.github.io/free-parties-en-chiffres/donnees/fetes.csv">tableau CSV</a>, lisible par Excel ou LibreOffice, avec leurs sources. Une erreur, une fête oubliée, un chiffre à ajouter ? <a href="https://github.com/Piel-M/free-parties-en-chiffres/issues/new">Signalez-le avec un lien vers la source</a>, il faut un compte GitHub.</p>
 <details class="repli"><summary id="titre-sources">Toutes les sources</summary><div id="sources" class="colonnes"></div></details>
 </div></section>
 </main>

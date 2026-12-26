@@ -15,6 +15,13 @@ export const SERIES = {
 
 export const ESTIMATIONS = {2015: 1500};
 
+/* Describes the 140 parties counted by the gendarmerie in 2007. */
+export const PROFIL_2007 = {
+  mois: [5, 9, 7, 20, 7, 25, 9, 12, 16, 16, 6, 8],
+  tailles: [['Moins de 250', 85], ['251 à 500', 28], ['501 à 1 000', 12], ['1 001 à 2 000', 8], ['2 001 à 5 000', 0], ['Plus de 5 000', 7]],
+  terrains: [['Forêt ou bois', 38], ['Terrain privé', 25], ['Terrain communal', 20], ['Terrain, sans précision', 16], ['Champ, terrain agricole, clairière', 12], ['Carrière, mine, bâtiment abandonné', 10], ['Aérodrome ou terrain militaire', 6], ['Autre lieu', 13]]
+};
+
 /* Stores [2006, 2007] counts by department, gendarmerie area only. */
 export const DEPARTEMENTS = {
 '01': {nom: 'Ain', fetes: [4, 4]},
